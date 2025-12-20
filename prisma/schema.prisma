@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Bike {
+  id          String   @id @default(cuid())
+  model       String
+  category    String
+  plateNumber String   @unique
+  pricePerDay Int
+  status      String   @default("AVAILABLE")
+  imageUrl    String?
+  rentals     Rental[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Rental {
+  id          String   @id @default(cuid())
+  userName    String
+  userContact String
+  startDate   DateTime
+  endDate     DateTime
+  totalCost   Int
+  status      String   @default("ACTIVE")
+  documentUrl String?
+  bikeId      String
+  bike        Bike     @relation(fields: [bikeId], references: [id])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
