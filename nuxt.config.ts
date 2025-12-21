@@ -4,4 +4,7 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   srcDir: 'src/',
   css: ['~/assets/css/main.css'],
+  nitro: {
+    preset: 'vercel'
+  }
 })
