@@ -11,7 +11,7 @@ const prismaClientSingleton = () => {
     })
     
     const adapter = new PrismaLibSql(libsql)
-    return new PrismaClient({ adapter })
+    return new PrismaClient({ adapter } as any)
   }
   
   // Fallback ke SQLite lokal untuk development

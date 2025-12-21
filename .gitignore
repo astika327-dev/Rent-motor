@@ -42,3 +42,17 @@ yarn-error.log*
 next-env.d.ts
 
 /src/generated/prisma
+.nuxt
+.output
+.nuxt/
+.output/
+.nuxt/
+.output/
+.nuxt/
+.output/
+.nuxt/
+.output/
+.nuxt/
+.output/
+.nuxt/
+.output/
