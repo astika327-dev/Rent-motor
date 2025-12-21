@@ -9,6 +9,7 @@ export default defineConfig({
     path: "prisma/migrations",
   },
   datasource: {
-    url: process.env["DATABASE_URL"] || "file:./dev.db",
+    // Prioritas: TURSO_DATABASE_URL > DATABASE_URL > SQLite lokal
+    url: process.env["TURSO_DATABASE_URL"] || process.env["DATABASE_URL"] || "file:./dev.db",
   },
 });
