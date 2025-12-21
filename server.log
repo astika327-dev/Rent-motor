@@ -1,0 +1,30 @@
+
+> rental_motor@0.1.0 dev
+> nuxt dev
+
+│
+●  Nuxt 3.20.2 (with Nitro 2.12.9, Vite 7.3.0 and Vue 3.5.26)
+
+  ➜ Local:    http://localhost:3000/
+  ➜ Network:  use --host to expose
+
+  ➜ DevTools: press Shift + Alt + D in the browser (v3.1.1)
+
+✔ Vite client built in 76ms
+✔ Vite server built in 840ms
+[nitro] ✔ Nuxt Nitro server built in 1646ms
+ℹ Vite server warmed up in 1ms
+ℹ Vite client warmed up in 5ms
+✔ Vite server hmr 1 files in 853.653ms
+ℹ hmr update /app.vue
+✔ Vite server hmr 5 files in 59.389ms
+ℹ hmr update /components/ui/Input.vue
+✔ Vite server hmr 1 files in 0.005ms
+ERROR  Upload failed ENOENT: no such file or directory, open '/app/public/uploads/1766298986736-id_card.txt'
+
+    at async open (node:internal/fs/promises:641:25)
+    at async writeFile (node:internal/fs/promises:1215:14)
+    at async Object.handler (.nuxt/dev/index.mjs:2270:7)
+    at async node_modules/h3/dist/index.mjs:2004:19
+    at async Object.callAsync (node_modules/unctx/dist/index.mjs:72:16)
+    at async Server.toNodeHandle (node_modules/h3/dist/index.mjs:2296:7)
