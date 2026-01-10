@@ -56,3 +56,7 @@ next-env.d.ts
 .output/
 .nuxt/
 .output/
+
+# Local database (development only)
+prisma/dev.db
+prisma/dev.db-journal

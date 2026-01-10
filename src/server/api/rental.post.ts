@@ -2,6 +2,7 @@ import { defineEventHandler, readMultipartFormData } from 'h3'
 import prisma from '../lib/prisma'
 import { writeFile } from 'fs/promises'
 import { join } from 'path'
+import { getBookingLogService } from '../lib/blockchain'
 
 export default defineEventHandler(async (event) => {
   const body = await readMultipartFormData(event)
@@ -65,5 +66,33 @@ export default defineEventHandler(async (event) => {
     data: { status: 'RENTED' }
   })
 
-  return { success: true, rental }
+  // 🔗 Blockchain: Log booking creation dengan hash chain
+  const logService = getBookingLogService()
+  try {
+    const logResult = await logService.logBookingCreated({
+      id: rental.id,
+      bikeId: rental.bikeId,
+      startDate: rental.startDate,
+      endDate: rental.endDate,
+      totalCost: rental.totalCost
+    })
+    
+    console.log(`[Blockchain] Booking logged: ${logResult.bookingRef} - Hash: ${logResult.hash.slice(0, 16)}...`)
+    
+    return { 
+      success: true, 
+      rental: {
+        ...rental,
+        bookingRef: logResult.bookingRef
+      },
+      blockchain: {
+        bookingRef: logResult.bookingRef,
+        hash: logResult.hash
+      }
+    }
+  } catch (error) {
+    console.error('[Blockchain] Failed to log booking:', error)
+    // Non-blocking: rental tetap berhasil meskipun blockchain log gagal
+    return { success: true, rental }
+  }
 })

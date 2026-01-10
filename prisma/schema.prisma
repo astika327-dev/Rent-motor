@@ -34,4 +34,35 @@ model Rental {
   bike        Bike     @relation(fields: [bikeId], references: [id])
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+  
+  // Blockchain audit trail fields
+  bookingRef  String?  @unique  // Reference untuk blockchain (BK-YYYYMMDD-XXXXX)
+  bookingLogs BookingLog[]
+}
+
+// Tamper-evident Booking Log untuk audit trail
+// Setiap status change di-hash dan di-chain untuk integritas
+model BookingLog {
+  id           String   @id @default(cuid())
+  rentalId     String
+  rental       Rental   @relation(fields: [rentalId], references: [id])
+  bookingRef   String   // Reference yang sama dengan Rental
+  
+  // Hash chain untuk integritas
+  action       String   // CREATED, CONFIRMED, PICKED_UP, RETURNED, COMPLETED, CANCELLED
+  previousHash String   // Hash dari log sebelumnya (atau "GENESIS")
+  currentHash  String   // SHA-256 hash dari data saat ini
+  dataSnapshot String   // JSON snapshot data yang di-hash
+  
+  // Timestamps
+  timestamp    DateTime @default(now())
+  
+  // Blockchain anchor info (null jika belum di-anchor)
+  txHash       String?  // Transaction hash di blockchain
+  blockNumber  Int?     // Block number
+  anchoredAt   DateTime?
+  
+  @@index([rentalId])
+  @@index([bookingRef])
+  @@index([currentHash])
 }
