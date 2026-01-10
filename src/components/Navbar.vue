@@ -28,6 +28,9 @@
         <NuxtLink to="/my-booking" class="nav-link" @click="isMenuOpen = false">
           📋 My Booking
         </NuxtLink>
+        <NuxtLink to="/audit" class="nav-link" @click="isMenuOpen = false">
+          🔗 Audit Trail
+        </NuxtLink>
         <NuxtLink
           to="/dashboard"
           class="nav-link admin-link"

@@ -311,7 +311,11 @@ const handleSubmit = async () => {
   }
 
   try {
-    await $fetch("/api/rental", {
+    const response = await $fetch<{
+      success: boolean;
+      rental: { id: string };
+      blockchain?: { bookingRef: string; hash: string };
+    }>("/api/rental", {
       method: "POST",
       body: formData,
     });
@@ -326,6 +330,8 @@ const handleSubmit = async () => {
       days: days.value,
       totalCost: totalCost.value,
       paymentMethod: paymentMethod.value,
+      // Include blockchain booking reference if available
+      bookingRef: response.blockchain?.bookingRef || null,
     };
     localStorage.setItem("lastBooking", JSON.stringify(bookingData));
 

@@ -58,6 +58,23 @@
           </div>
         </div>
 
+        <!-- Booking Reference & Blockchain Badge -->
+        <div class="blockchain-info" v-if="bookingData.bookingRef">
+          <div class="ref-badge">
+            <span class="ref-icon">🔗</span>
+            <div class="ref-content">
+              <span class="ref-label">Booking Reference</span>
+              <span class="ref-value">{{ bookingData.bookingRef }}</span>
+            </div>
+          </div>
+          <p class="blockchain-note">
+            ✅ Booking ini tercatat dengan <strong>hash chain</strong> yang tidak bisa dimanipulasi
+          </p>
+          <NuxtLink :to="`/audit?ref=${bookingData.bookingRef}`" class="audit-link">
+            🔍 Verifikasi di Audit Trail →
+          </NuxtLink>
+        </div>
+
         <!-- Payment Instructions -->
         <div class="payment-info" v-if="bookingData.paymentMethod === 'bank'">
           <h3>📱 Instruksi Transfer Bank</h3>
@@ -128,6 +145,7 @@ interface BookingData {
   days: number;
   totalCost: number;
   paymentMethod: string;
+  bookingRef?: string;  // Blockchain audit reference
 }
 
 const bookingData = ref<BookingData | null>(null);
@@ -330,5 +348,64 @@ onMounted(() => {
   .action-buttons {
     flex-direction: column;
   }
+}
+
+/* Blockchain Info Section */
+.blockchain-info {
+  margin-top: var(--spacing-lg);
+  padding: var(--spacing-md);
+  background: linear-gradient(135deg, #1a4d2e10, #f5b04110);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-md);
+}
+
+.ref-badge {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-sm);
+}
+
+.ref-icon {
+  font-size: 1.5rem;
+}
+
+.ref-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.ref-label {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ref-value {
+  font-family: monospace;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: var(--color-primary);
+}
+
+.blockchain-note {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  margin-bottom: var(--spacing-sm);
+}
+
+.audit-link {
+  display: inline-block;
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: none;
+  padding: var(--spacing-xs) 0;
+  transition: all 0.2s ease;
+}
+
+.audit-link:hover {
+  text-decoration: underline;
+  transform: translateX(4px);
 }
 </style>

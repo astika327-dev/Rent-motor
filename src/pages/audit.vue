@@ -234,6 +234,14 @@ function getActionIcon(action: string): string {
 
 onMounted(() => {
   loadRecentRentals()
+  
+  // Check for query parameter and auto-search
+  const urlParams = new URLSearchParams(window.location.search)
+  const refParam = urlParams.get('ref')
+  if (refParam) {
+    searchRef.value = refParam
+    searchBooking()
+  }
 })
 </script>
 
